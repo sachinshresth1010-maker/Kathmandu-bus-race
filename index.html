@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KATHMANDU BUS RACE</title>
+<style>
+body{margin:0;background:#152535;color:white;text-align:center;font-family:Arial}
+h1{background:#071522;padding:18px}
+canvas{width:95%;background:#87ceeb;border-radius:12px}
+button{padding:14px;margin:5px;background:orange;border:0;border-radius:8px;font-weight:bold;font-size:16px}
+</style>
+</head>
+<body>
+<h1>🚌 KATHMANDU BUS RACE</h1>
+<h3>Choose Your Route</h3>
+<button onclick="route('ramkot')">Sitapaila - Ramkot</button>
+<button onclick="route('jhor')">Sitapaila - Jhor Waterfall</button>
+<p id="info">Choose your route</p>
+<iframe id="map" width="95%" height="250" style="border:0"></iframe>
+<h2>Bus Driving</h2>
+<canvas id="game" width="700" height="350"></canvas>
+<br>
+<button ontouchstart="go=1" onmousedown="go=1" onmouseup="go=0">GAS ▲</button>
+<button onclick="x-=20">LEFT ◀</button>
+<button onclick="x+=20">RIGHT ▶</button>
+<button onclick="go=0">BRAKE</button>
+<script>
+function route(r){
+let u=r==='ramkot'
+?'https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=27.7157%2C85.2760%3B27.7167%2C85.2660'
+:'https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=27.7157%2C85.2760%3B27.7770%2C85.3020';
+document.getElementById('info').innerHTML='<a target="_blank" style="color:yellow" href="'+u+'">Open real road directions</a>';
+document.getElementById('map').src='https://www.openstreetmap.org/export/embed.html?bbox=85.23%2C27.69%2C85.35%2C27.80&layer=mapnik';
+}
+let c=document.getElementById('game'),ctx=c.getContext('2d'),x=350,go=0,off=0;
+function draw(){
+ctx.clearRect(0,0,700,350);
+ctx.fillStyle='#477a3d';ctx.fillRect(0,150,700,200);
+ctx.fillStyle='#444';ctx.beginPath();ctx.moveTo(170,350);ctx.lineTo(290,150);ctx.lineTo(410,150);ctx.lineTo(530,350);ctx.fill();
+ctx.strokeStyle='white';ctx.setLineDash([25,20]);ctx.lineDashOffset=-off;ctx.beginPath();ctx.moveTo(350,350);ctx.lineTo(350,150);ctx.stroke();ctx.setLineDash([]);
+ctx.fillStyle='#e8a52b';ctx.fillRect(x-40,220,80,110);
+ctx.fillStyle='#234';ctx.fillRect(x-32,230,64,30);
+ctx.fillStyle='white';ctx.font='bold 13px Arial';ctx.fillText('KATHMANDU',x-35,285);
+ctx.fillText('BUS SPEED: '+(go?40:0),15,25);
+if(go)off+=5;
+requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
